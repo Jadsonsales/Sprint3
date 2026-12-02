@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Configuração de caracteres (acentuação) e responsividade para telas menores -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sprint 3 - Gestão de Produtos</title>
+  
+  <!-- Importação do Bootstrap 5 (grid/utilitários) e Bootstrap Icons (ícones) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Importação da sua folha de estilos personalizada -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- CABEÇALHO SUPERIOR -->
+  <header>
+    <h1><i class="bi bi-box-seam-fill me-2"></i>Sistema de Produtos (Sprint 3)</h1>
+    
+    <!-- Área de identificação do usuário logado e botão de encerrar sessão -->
+    <div id="user-info" class="user-info d-flex align-items-center gap-3">
+      <span class="d-inline-flex align-items-center gap-2">
+        <i class="bi bi-person-circle fs-5"></i>
+        <!-- O app.js substitui "Não autenticado" pelo nome do usuário extraído do token JWT -->
+        <span>Olá, <strong id="user-nome">Não autenticado</strong></span>
+      </span>
+      <!-- Ao clicar, chama a função logout() no app.js, apaga o token e volta para o index.html -->
+      <button id="btn-logout" class="btn-danger d-inline-flex align-items-center gap-1" onclick="logout()">
+        <i class="bi bi-box-arrow-right"></i> Sair
+      </button>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="container">
+    <!-- TELA DO PAINEL DE PRODUTOS (O app.js usa o id="app-section" para saber que está nesta página) -->
+    <section id="app-section">
+      
+      <!-- CARD 1: Formulário de Cadastro e Edição de Produtos -->
+      <div class="card">
+        <h2 id="form-produto-titulo"><i class="bi bi-plus-circle me-2"></i>Cadastrar Novo Produto</h2>
+        
+        <!-- Ao submeter, chama salvarProduto(event) no app.js para enviar POST ou PUT para a API -->
+        <form id="form-produto" onsubmit="salvarProduto(event)">
+          <!-- Campo oculto que guarda o ID do produto apenas quando estiver no modo "Editar" -->
+          <input type="hidden" id="produto-id">
+          
+          <!-- Grade com os 4 campos de entrada do produto -->
+          <div class="grid-form">
+            <input type="text" id="prod-nome" placeholder="Nome do produto" required>
+            <input type="text" id="prod-descricao" placeholder="Descrição (máx. 40 caracteres)" maxlength="40" required>
+            <input type="number" id="prod-preco" placeholder="Preço (ex: 250.90)" step="0.01" min="0.01" required>
+            <input type="number" id="prod-estoque" placeholder="Estoque" min="1" required>
+          </div>
+          
+          <!-- Botões de ação do formulário -->
+          <div class="actions">
+            <button type="submit" class="btn-primary" id="btn-salvar-produto">
+              <i class="bi bi-floppy me-1"></i> Salvar Produto
+            </button>
+            <!-- Fica escondido (hidden) e só aparece quando o usuário clica em "Editar" na tabela -->
+            <button type="button" class="btn-secondary hidden" id="btn-cancelar-edicao" onclick="cancelarEdicao()">
+              <i class="bi bi-x-circle me-1"></i> Cancelar Edição
+            </button>
+          </div>
+        </form>
+        
+        <!-- Parágrafo onde o app.js exibe mensagens de sucesso (verde) ou erro 401 Unauthorized (vermelho) -->
+        <p id="prod-msg" class="msg"></p>
+      </div>
+
+      <!-- CARD 2: Tabela de Listagem de Produtos Cadastrados -->
+      <div class="card">
+        <div class="list-header">
+          <h2><i class="bi bi-list-ul me-2"></i>Produtos Cadastrados</h2>
+          <div class="actions">
+            <!-- Atualiza a lista chamando GET /api/Produtos -->
+            <button class="btn-secondary d-inline-flex align-items-center gap-1" onclick="carregarProdutos()">
+              <i class="bi bi-arrow-clockwise"></i> Atualizar
+            </button>
+            <!-- Faz o download do PDF protegido na rota GET /api/Produtos/relatorio-pdf -->
+            <button class="btn-primary d-inline-flex align-items-center gap-1" onclick="baixarPdfEstoque()">
+              <i class="bi bi-file-earmark-pdf"></i> Gerar PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Wrapper que permite rolagem horizontal da tabela em telas de celular -->
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Descrição</th>
+                <th>Preço</th>
+                <th>Estoque</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <!-- O app.js preenche este corpo dinamicamente com os produtos vindos do banco de dados -->
+            <tbody id="tabela-produtos"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Conecta este HTML com toda a lógica de autenticação e requisições API -->
+  <script src="app.js"></script>
+</body>
+</html>

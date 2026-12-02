@@ -1,100 +1,71 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+  <!-- Configuração de codificação UTF-8 (suporte a acentos) e responsividade para dispositivos móveis -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sprint 3 - Gestão de Produtos</title>
+  <title>Sprint 3 - Login</title>
+  
+  <!-- Importação do Bootstrap 5 (layout/utilitários) e Bootstrap Icons (ícones da interface) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Importação da folha de estilos compartilhada do projeto -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- CABEÇALHO -->
-<header>
-    <h1>📦 Sistema de Produtos (Sprint 3)</h1>
-    <div id="user-info" class="user-info hidden">
-        <span>👤 <strong id="user-nome"></strong></span>
-        <button id="btn-logout" class="btn-danger" onclick="logout()">Sair</button>
-    </div>
-</header>
+  <!-- CABEÇALHO SUPERIOR -->
+  <header>
+    <h1><i class="bi bi-box-seam-fill me-2"></i>Sistema de Produtos (Sprint 3)</h1>
+  </header>
 
+  <!-- CONTEÚDO PRINCIPAL -->
   <main class="container">
-    <!-- TELA DE AUTENTICAÇÃO (LOGIN / CADASTRO) -->
+    <!-- CARD DE AUTENTICAÇÃO (LOGIN E CADASTRO) -->
     <section id="auth-section" class="card">
+      
+      <!-- Botões de navegação entre as abas "Login" e "Criar Conta" -->
       <div class="tabs">
-        <button id="tab-login" class="active" onclick="alternarAba('login')">Login</button>
-        <button id="tab-registro" onclick="alternarAba('registro')">Criar Conta</button>
+        <!-- Aba ativa por padrão; chama alternarAba('login') no app.js -->
+        <button id="tab-login" class="active" onclick="alternarAba('login')">
+          <i class="bi bi-box-arrow-in-right me-1"></i> Login
+        </button>
+        <!-- Alterna para o formulário de novo usuário; chama alternarAba('registro') no app.js -->
+        <button id="tab-registro" onclick="alternarAba('registro')">
+          <i class="bi bi-person-plus me-1"></i> Criar Conta
+        </button>
       </div>
 
-      <!-- Formulário de Login -->
+      <!-- FORMULÁRIO DE LOGIN (Visível inicialmente) -->
+      <!-- Ao enviar, chama fazerLogin(event) no app.js para autenticar na API e gerar o token JWT -->
       <form id="form-login" onsubmit="fazerLogin(event)">
-        <h2>Entrar no Sistema</h2>
+        <h2><i class="bi bi-shield-lock me-2"></i>Entrar no Sistema</h2>
         <input type="email" id="login-email" placeholder="E-mail" required>
         <input type="password" id="login-senha" placeholder="Senha" required>
-        <button type="submit" class="btn-primary">Entrar</button>
+        <button type="submit" class="btn-primary">
+          <i class="bi bi-box-arrow-in-right me-1"></i> Entrar
+        </button>
       </form>
 
-      <!-- Formulário de Registro -->
+      <!-- FORMULÁRIO DE CADASTRO (Oculto inicialmente pela classe "hidden") -->
+      <!-- Ao enviar, chama fazerRegistro(event) no app.js para criar a conta em POST /api/Auth/registrar -->
       <form id="form-registro" class="hidden" onsubmit="fazerRegistro(event)">
-        <h2>Novo Usuário</h2>
+        <h2><i class="bi bi-person-badge me-2"></i>Novo Usuário</h2>
         <input type="text" id="reg-nome" placeholder="Nome completo" required>
         <input type="email" id="reg-email" placeholder="E-mail" required>
         <input type="password" id="reg-senha" placeholder="Senha (mín. 6 caracteres)" minlength="6" required>
-        <button type="submit" class="btn-primary">Cadastrar</button>
+        <button type="submit" class="btn-primary">
+          <i class="bi bi-check-circle me-1"></i> Cadastrar
+        </button>
       </form>
 
+      <!-- Área onde o app.js exibe mensagens de feedback (sucesso no cadastro ou erro de senha/e-mail) -->
       <p id="auth-msg" class="msg"></p>
-    </section>
-
-    <!-- TELA DO PAINEL DE PRODUTOS (PROTEGIDA) -->
-    <section id="app-section" class="hidden">
-      <!-- Formulário de Cadastro / Edição -->
-      <div class="card">
-        <h2 id="form-produto-titulo">Cadastrar Novo Produto</h2>
-        <form id="form-produto" onsubmit="salvarProduto(event)">
-          <input type="hidden" id="produto-id">
-          <div class="grid-form">
-            <input type="text" id="prod-nome" placeholder="Nome do produto" required>
-            <input type="text" id="prod-descricao" placeholder="Descrição (máx. 40 caracteres)" maxlength="40" required>
-            <input type="number" id="prod-preco" placeholder="Preço (ex: 250.90)" step="0.01" min="0.01" required>
-            <input type="number" id="prod-estoque" placeholder="Estoque" min="1" required>
-          </div>
-          <div class="actions">
-            <button type="submit" class="btn-primary" id="btn-salvar-produto">Salvar Produto</button>
-            <button type="button" class="btn-secondary hidden" id="btn-cancelar-edicao" onclick="cancelarEdicao()">Cancelar Edição</button>
-          </div>
-        </form>
-        <p id="prod-msg" class="msg"></p>
-      </div>
-
-      <!-- Lista de Produtos -->
-      <div class="card">
-        <div class="list-header">
-          <h2>Produtos Cadastrados</h2>
-          <div class="actions">
-            <button class="btn-secondary" onclick="carregarProdutos()">🔄 Atualizar</button>
-            <button class="btn-primary" onclick="baixarPdfEstoque()">📄 Gerar PDF</button>
-          </div>
-        </div>
-
-        <div class="table-responsive">
-          <table>
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Nome</th>
-                <th>Descrição</th>
-                <th>Preço</th>
-                <th>Estoque</th>
-                <th>Ações</th>
-              </tr>
-            </thead>
-            <tbody id="tabela-produtos"></tbody>
-          </table>
-        </div>
-      </div>
     </section>
   </main>
 
+  <!-- Conecta a página ao script responsável pelas requisições à API e redirecionamento -->
   <script src="app.js"></script>
 </body>
 </html>

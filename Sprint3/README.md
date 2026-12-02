@@ -1,23 +1,26 @@
 # Desafio Sprint 3 - Desenvolvimento de APIs .NET
 
 ## Sobre o Projeto
-API REST funcional desenvolvida em **.NET 10** para gerenciamento de produtos com autenticação e autorização baseada em **JWT (JSON Web Token)**, persistência em banco de dados relacional **MySQL** e documentação interativa via **Swagger**.
+Aplicação Full Stack desenvolvida em **.NET 10** para gerenciamento de produtos, composta por uma API REST protegida por **JWT (JSON Web Token)**, persistência em banco de dados relacional **MySQL**, geração de relatório de estoque em **PDF**, documentação interativa via **Swagger** e interface web responsiva.
 
 ## Tecnologias Utilizadas
-- **ASP.NET Core Web API (.NET 10)**
-- **Entity Framework Core** (com provedor **Pomelo.EntityFrameworkCore.MySql**)
-- **MySQL** (Banco de dados relacional)
-- **Autenticação JWT** (`Microsoft.AspNetCore.Authentication.JwtBearer`)
-- **Swagger / OpenAPI** (`Swashbuckle.AspNetCore`)
+- **Back-end:** ASP.NET Core Web API (.NET 10)
+- **ORM & Banco de Dados:** Entity Framework Core 9 (`Pomelo.EntityFrameworkCore.MySql` & `MySqlConnector`) + MySQL
+- **Segurança:** Autenticação e Autorização via JWT (`Microsoft.AspNetCore.Authentication.JwtBearer`) e hash de senhas
+- **Geração de Relatórios:** QuestPDF
+- **Documentação:** Swagger / OpenAPI (`Swashbuckle.AspNetCore`)
+- **Front-end:** HTML5, CSS3, JavaScript (Fetch API) e Bootstrap 5 / Bootstrap Icons
 
 ## Arquitetura do Projeto
-O projeto segue o padrão de arquitetura em camadas para garantir a separação de responsabilidades, manutenibilidade e segurança:
+O projeto segue o padrão de arquitetura em camadas para garantir separação de responsabilidades, manutenibilidade e segurança:
 - **`Models`**: Entidades do domínio (`Usuario` e `Produto`) mapeadas para o banco de dados.
-- **`DTOs`**: Objetos de transferência de dados (`UsuarioRegistroDto`, `UsuarioLoginDto`, `ProdutoRegistroDto`, `ProdutoResponseDto`) com validações de entrada via *Data Annotations*.
+- **`DTOs`**: Objetos de transferência de dados (`UsuarioRegistroDto`, `UsuarioLoginDto`, `ProdutoRegistroDto`, `ProdutoResponseDto`) com validações via *Data Annotations*.
 - **`Data`**: Contexto do Entity Framework (`AppDbContext`) e configurações de acesso ao MySQL.
-- **`Repositories`**: Interfaces e implementações responsáveis pelas operações de persistência no banco de dados.
-- **`Services`**: Interfaces e implementações contendo as regras de negócio, criptografia de senhas e geração de tokens JWT.
+- **`Migrations`**: Histórico de versionamento e criação das tabelas no banco de dados.
+- **`Repositories`**: Interfaces e implementações responsáveis pelas operações de persistência.
+- **`Services`**: Interfaces e implementações contendo regras de negócio, criptografia de senhas, geração de tokens JWT e emissão de PDF.
 - **`Controllers`**: Endpoints REST (`AuthController` e `ProdutosController`) com proteção de rotas via `[Authorize]`.
+- **`wwwroot`**: Interface web estática dividida em `index.html` (Login e Cadastro) e `produtos.html` (Painel de Produtos protegido).
 
 ## Endpoints Principais
 ### Autenticação (`/api/Auth`)
@@ -30,9 +33,10 @@ O projeto segue o padrão de arquitetura em camadas para garantir a separação 
 - `POST /api/Produtos` — Cadastra um novo produto.
 - `PUT /api/Produtos/{id}` — Atualiza os dados de um produto existente.
 - `DELETE /api/Produtos/{id}` — Remove um produto pelo ID.
+- `GET /api/Produtos/relatorio-pdf` — Gera e baixa o relatório de estoque em PDF.
 
 ## Como Rodar o Projeto
-1. Clone o repositório:
+1. Clone o repositório e acesse a pasta do projeto:
    ```bash
-   git clone <URL_DO_SEU_REPOSITORIO>
+   git clone [https://github.com/Jadsonsales/Sprint3.git](https://github.com/Jadsonsales/Sprint3.git)
    cd Sprint3/Sprint3

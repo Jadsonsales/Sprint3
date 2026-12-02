@@ -7,12 +7,12 @@
 
 body {
   background-color: #f0f2f5;
-  color: #1f2937;
+  color: #2064c2;
   overflow-x: hidden;
 }
 
 header {
-  background-color: #1e293b;
+  background-color: #1355c0;
   color: #fff;
   padding: 1rem 2rem;
   display: flex;
@@ -195,9 +195,9 @@ th {
   align-items: center;
   gap: 1rem;
   font-size: 0.95rem;
+  color: #f9fafb;
 }
 
-/* Responsive Design */
 @media (max-width: 768px) {
   header {
     padding: 1rem;
